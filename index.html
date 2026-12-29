@@ -755,9 +755,9 @@ html.rm .wgap{display:none}
 .svm-note{font-size:12.5px;color:#7b6c62;border-top:1px dashed var(--cream2);padding:12px 0 14px}
 .svm-f{display:flex;justify-content:flex-end;gap:10px;padding:14px 26px 22px;border-top:1px solid var(--cream2);background:var(--paper)}
 .svm-f .btn{height:50px}
-.btn-ghost{border:1px solid rgba(22,15,14,.2);color:var(--ink)}
-.btn-ghost::before{background:var(--ink)}
-.btn-ghost:hover{color:var(--cream)}
+.svm-f .btn-ghost{background:#fff;border:1px solid rgba(22,15,14,.2);color:var(--ink)}
+.svm-f .btn-ghost::before{background:var(--ink)}
+.svm-f .btn-ghost:hover{color:var(--cream)}
 .svm-f .btn svg{width:18px;height:18px}
 /* staggered entrance */
 .svm .svm-meta,.svm .svm-res,.svm-b h3,.svm-req li,.svm-opt li{opacity:0;transform:translateY(14px);transition:opacity .45s var(--ease),transform .55s var(--ease)}
@@ -778,6 +778,49 @@ html.svm-open{overflow:hidden}
   .svm-f .btn-gold{flex:1;justify-content:center}
 }
 html.rm .svm-c,html.rm .svm-bg,html.rm .svm *{transition:none!important}
+
+/* office view */
+.svm-ofn{display:flex;gap:10px;padding:12px 14px;border-radius:14px;background:#fff6d6;color:#5a4300;font-size:14.5px;margin-bottom:18px}
+.svm-ofl ul{list-style:none;display:grid;gap:8px;margin-bottom:18px}
+.svm-ofl li button{width:100%;display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;text-align:left;padding:12px 14px 12px 12px;border-radius:16px;background:#fff;border:1px solid var(--cream2);transition:border-color .25s,transform .4s var(--ease),box-shadow .3s}
+.svm-ofl li button:hover,.svm-ofl li button:focus-visible{border-color:var(--maroon);transform:translateX(4px);box-shadow:0 14px 30px -22px rgba(133,0,1,.7)}
+.svm-ofl .i{width:44px;height:44px;border-radius:12px;background:var(--cream);color:var(--maroon);display:grid;place-items:center}
+.svm-ofl .i svg{width:22px;height:22px}
+.svm-ofl b{display:block;font-size:16px;line-height:1.25}
+.svm-ofl small{display:block;font-size:13.5px;color:#6e625b;margin-top:2px}
+.svm-ofl .go{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--maroon);white-space:nowrap}
+.svm-ofl li,.svm-ofl h3{opacity:0;transform:translateY(14px);transition:opacity .45s var(--ease),transform .55s var(--ease)}
+.svm.on .svm-ofl li,.svm.on .svm-ofl h3{opacity:1;transform:none;transition-delay:calc(.1s + var(--i,0)*.05s)}
+.svm-back{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 10px;margin:-4px 0 14px;border-radius:999px;border:1px solid var(--cream2);background:#fff;font-size:13.5px;font-weight:700;color:var(--ink);transition:border-color .25s}
+.svm-back:hover{border-color:var(--maroon);color:var(--maroon)}
+.svm-back svg{width:16px;height:16px}
+.svm.ofv .svm-f{display:none}
+@media (max-width:640px){.svm-ofl .go{display:none}.svm-ofl li button{grid-template-columns:40px 1fr}}
+
+.svm-meta{margin:2px 0 18px}.svm-res{margin:0 0 20px}
+
+/* sign-in pill in the header */
+.hd .pill.signin{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.hd .pill.signin svg{width:17px;height:17px;flex:none}
+.hd .pill.signin::before{background:var(--ink)}
+.hd .pill.signin:hover{color:var(--gold)}
+@media (max-width:520px){.hd .pill.signin{padding:0 12px}.hd .pill.signin span{display:none}}
+
+.svm-hd h2{margin-bottom:0}
+.svm-opt.svm-must{gap:9px;margin-bottom:22px}.svm-opt.svm-must li{font-size:15px;color:var(--ink);line-height:1.4}
+
+/* menu: login under the links, aligned columns */
+.mnav{justify-content:flex-start}
+.mcta{margin-top:clamp(22px,3.5vh,40px);opacity:0;transform:translateY(12px);transition:opacity .4s,transform .6s var(--ease)}
+html.menu-open .mcta{opacity:1;transform:none;transition-delay:.55s}
+.mfoot{margin-top:auto;padding-top:24px}
+.mfoot>div{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}
+.mfoot a,.mfoot .msearch{margin:0;font-weight:700;padding:0;line-height:1.3}
+@media (max-width:720px){
+  .mlinks li:nth-child(n){padding-left:0!important}
+  .mlinks a{font-size:min(12.4vw,64px)}
+  .mfoot>div{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;font-size:15px;justify-items:start}
+}
 </style>
 </head>
 <body>
@@ -803,7 +846,7 @@ html.rm .svm-c,html.rm .svm-bg,html.rm .svm *{transition:none!important}
   </a>
   <div class="hd-r">
     <button class="pill hide-sm" id="searchBtn" aria-label="Search city services">Search <kbd>/</kbd></button>
-    <button class="pill hide-sm tour-btn" id="tourBtn2"><i></i>Tour</button>
+    <a class="pill signin" href="eservices.html#/login" aria-label="Sign in to AC e-Services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Sign in</span></a>
     <button class="pill menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="lbl"><span>Menu</span><span>Close</span></span><span class="burger"></span></button>
   </div>
 </header>
@@ -818,9 +861,9 @@ html.rm .svm-c,html.rm .svm-bg,html.rm .svm *{transition:none!important}
       <li><a href="#news" style="--i:3" data-prev="3">News</a></li>
       <li><a href="#open" style="--i:4" data-prev="4">Transparency</a></li>
     </ul>
+    <div class="mcta"><a class="btn btn-ink" href="eservices.html#/login">Log in to e-Services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <div class="mfoot">
-      <div><button class="msearch" id="mSearch" type="button">Search services</button><a href="https://cityofangeles.ph/bpls/">eBPLS</a><a href="https://angelescity.gov.ph/">Forms</a><a href="https://tourism.angelescity.gov.ph/">City Tourism</a><a href="https://www.facebook.com/AngelesCityGAD">GAD Office</a></div>
-      <a class="btn btn-ink" href="https://cityofangeles.ph/bpls/">Apply for a business permit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div><button class="msearch" id="mSearch" type="button">Search services</button><a href="eservices.html#/login">e-Services log in</a><a href="https://cityofangeles.ph/bpls/">eBPLS</a><a href="https://angelescity.gov.ph/">Forms</a><a href="https://tourism.angelescity.gov.ph/">City Tourism</a><a href="https://www.facebook.com/AngelesCityGAD">GAD Office</a></div>
     </div>
   </div>
 </nav>
@@ -854,8 +897,7 @@ html.rm .svm-c,html.rm .svm-bg,html.rm .svm *{transition:none!important}
   <div class="hero-foot">
     <p class="lede blurin" style="--d:1.2s">The <strong>City of Angels</strong>, the Sisig Capital of the Philippines, and home of the Holy Rosary Church. City services, heritage and news in one place. <strong>Sulagpo ta na!</strong></p>
     <div class="ctas blurin" style="--d:1.35s">
-      <a class="btn btn-mar" href="https://cityofangeles.ph/bpls/">Apply for a business permit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <button class="btn btn-ghost tour-btn" id="tourBtn"><i></i>Take the 30-second tour</button>
+      <a class="btn btn-mar" href="eservices.html#/login">Log in to e-Services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
   <div class="scroll-cue" aria-hidden="true"></div>
@@ -1063,14 +1105,18 @@ html.rm .svm-c,html.rm .svm-bg,html.rm .svm *{transition:none!important}
   <div class="svm-c" tabindex="-1">
     <header class="svm-h">
       <span class="svm-ic" id="svmIc" aria-hidden="true"></span>
-      <div class="svm-hd"><p class="svm-tag" id="svmG"></p><h2 id="svmT"></h2><p id="svmD"></p></div>
+      <div class="svm-hd"><p class="svm-tag" id="svmG"></p><h2 id="svmT"></h2><p id="svmD" hidden></p></div>
       <button class="svm-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </header>
     <div class="svm-b">
-      <dl class="svm-meta" id="svmM"></dl>
+      <div class="svm-ofl" id="svmL" hidden><p class="svm-ofn" id="svmN" hidden></p><h3>Choose a service</h3><ul id="svmLs"></ul></div>
+      <div id="svmS">
+      <button class="svm-back" type="button" id="svmBk" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span></span></button>
       <div class="svm-res" id="svmR" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M14 10h4M14 14h4"/></svg><p><b>Needs a verified Angeles City resident ID.</b> You can apply for one online first. It’s free and takes 1 to 3 days.</p></div>
-      <h3>What to prepare</h3><ol class="svm-req" id="svmQ"></ol>
+      <h3>What to prepare</h3><ul class="svm-opt svm-must" id="svmQ"></ul>
       <div id="svmOw"><h3>Only if it applies to you</h3><ul class="svm-opt" id="svmO"></ul></div>
+      <dl class="svm-meta" id="svmM"></dl>
+      </div>
       <p class="svm-note">Sample requirements for this concept. The City’s Citizen’s Charter has the official list, fees and steps.</p>
     </div>
     <footer class="svm-f">
@@ -1217,6 +1263,10 @@ const SV=[
   req:['Birth certificate of each child','Barangay certificate of residency','Proof of solo parent status, such as a spouse’s death certificate, a court decision or an affidavit','1x1 ID photo'],opt:[]},
  {id:'alagang',t:'Senior citizen ID',d:'ID and benefits for residents aged 60 and up.',g:'Social',k:'id',o:'Office of the Senior Citizens Affairs (OSCA)',tm:'Depends on the benefit',fee:'Free',res:1,x:'senior citizen id osca 60 elderly lolo lola discount',
   req:['Birth certificate or any ID showing your date of birth','Barangay certificate of residency','1x1 ID photo'],opt:[]},
+ {id:'ireport',t:'Report an incident or hazard',d:'Fallen trees, flooding, fire risks and other hazards.',g:'Community',k:'shield',o:'City Disaster Risk Reduction and Management Office (CDRRMO)',tm:'Checked daily',fee:'Free',x:'cdrrmo disaster flood fire hazard incident emergency baha sunog',
+  req:['Where it is happening','What you see, in a few words'],opt:['A photo, if it is safe to take one','For emergencies call 911 right away']},
+ {id:'reqsvc',t:'Request a repair or clean-up',d:'Roads, drainage, streetlights and other city works.',g:'Community',k:'hard',o:'City Engineering Office',tm:'Depends on the request',fee:'Free',x:'repair road pothole drainage streetlight clean up engineering kanal',
+  req:['Exact location or landmark','What needs fixing'],opt:['A photo of the problem']},
  {id:'report',t:'Report a concern',d:'Tell the City about a problem in your area.',g:'Community',k:'shield',o:'Serbisyu Corner',tm:'Depends on the case',fee:'Free',x:'report complaint concern problem road garbage drainage reklamo',
   req:['Where the concern is','A short description of what happened'],opt:['A photo, if you have one']}
 ];
@@ -1238,17 +1288,31 @@ res.addEventListener('click',e=>{if(e.target.closest('#svAll')){res.dataset.all=
 
 /* ---- service requirements modal ---- */
 const svm=$('#svm'),svmC=$('.svm-c',svm);let svmFrom=null;
-function openSvc(sv,from){svmFrom=from||document.activeElement;
+let svmOf=null;
+function fillSvc(sv){
   $('#svmIc').innerHTML=svg(sv.k);$('#svmG').textContent=sv.g+' · Serbisyu';$('#svmT').textContent=sv.t;$('#svmD').textContent=sv.d;
-  $('#svmM').innerHTML=[['Handled by',sv.o],['Processing time',sv.tm],['Fee',sv.fee]].map((m,i)=>`<div style="--i:${i}"><dt>${m[0]}</dt><dd>${esc(m[1])}</dd></div>`).join('');
+  $('#svmM').innerHTML=[['Handled by',sv.o],['Processing time',sv.tm],['Fee',sv.fee]].map((m,i)=>`<div style="--i:${i+sv.req.length+sv.opt.length+2}"><dt>${m[0]}</dt><dd>${esc(m[1])}</dd></div>`).join('');
   $('#svmR').hidden=!sv.res;
   $('#svmQ').innerHTML=sv.req.map((r,i)=>`<li style="--i:${i+2}">${esc(r)}</li>`).join('');
   $('#svmOw').hidden=!sv.opt.length;$('#svmO').innerHTML=sv.opt.map((r,i)=>`<li style="--i:${i+sv.req.length+2}">${esc(r)}</li>`).join('');
   $('#svmA').href=`${PORTAL}#/apply/${sv.id}`;$('#svmA').firstChild.textContent=sv.res?'Log in and apply ':'Apply online ';
-  $('.svm-b',svm).scrollTop=0;svm.setAttribute('aria-hidden','false');svm.classList.add('on');H.classList.add('svm-open');
-  setTimeout(()=>$('#svmA').focus({preventScroll:true}),RM?0:260)}
+  $('#svmL').hidden=true;$('#svmS').hidden=false;svm.classList.remove('ofv');
+  const bk=$('#svmBk');bk.hidden=svmOf==null;if(svmOf!=null)$('span',bk).textContent='All '+TS[svmOf][0]+' services';$('.svm-b',svm).scrollTop=0}
+function showModal(focusEl){svm.setAttribute('aria-hidden','false');H.classList.add('svm-open');
+  if(svm.classList.contains('on')){svm.classList.remove('on');void svm.offsetWidth}svm.classList.add('on');
+  setTimeout(()=>{const f=focusEl();f&&f.focus({preventScroll:true})},RM?0:260)}
+function openSvc(sv,from,keepOf){if(from)svmFrom=from;if(!keepOf)svmOf=null;fillSvc(sv);showModal(()=>$('#svmA'))}
+function openOffice(i,from){svmFrom=from||document.activeElement;svmOf=i;const t=TS[i],L=OFS[i].map(id=>SV.find(x=>x.id===id)).filter(Boolean);
+  if(L.length===1&&!OFNOTE[i]){openSvc(L[0],from,true);return}
+  $('#svmIc').innerHTML=svg(t[2]);$('#svmG').textContent='City office · Serbisyu';$('#svmT').textContent=t[0];$('#svmD').textContent=t[1];
+  const n=$('#svmN');n.hidden=!OFNOTE[i];n.textContent=OFNOTE[i]||'';
+  $('#svmLs').innerHTML=L.map((x,k)=>`<li style="--i:${k+1}"><button type="button" data-pick="${SV.indexOf(x)}"><span class="i">${svg(x.k)}</span><span><b>${esc(x.t)}</b><small>${esc(x.d)}</small></span><span class="go">Requirements →</span></button></li>`).join('');
+  $('#svmL').hidden=false;$('#svmS').hidden=true;svm.classList.add('ofv');$('.svm-b',svm).scrollTop=0;
+  showModal(()=>$('#svmLs button'))}
 function closeSvc(){if(!svm.classList.contains('on'))return;svm.classList.remove('on');svm.setAttribute('aria-hidden','true');H.classList.remove('svm-open');svmFrom&&svmFrom.focus&&svmFrom.focus({preventScroll:true})}
-svm.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeSvc()});
+svm.addEventListener('click',e=>{if(e.target.closest('[data-close]')){closeSvc();return}
+  const p=e.target.closest('[data-pick]');if(p){fillSvc(SV[+p.dataset.pick]);setTimeout(()=>$('#svmA').focus({preventScroll:true}),30);return}
+  if(e.target.closest('#svmBk')&&svmOf!=null){const i=svmOf;openOffice(i,svmFrom)}});
 addEventListener('keydown',e=>{if(!svm.classList.contains('on'))return;
   if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();closeSvc();return}
   if(e.key==='Tab'){const f=$$('a[href],button:not([disabled])',svm).filter(x=>x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];
@@ -1279,8 +1343,11 @@ const cards=$$('#cfStage .card'),cfNum=$('#cfNum'),cfBar=$('#cfBar');
 
 /* ---- tunnel cards ---- */
 const TS=[['City Treasurer','Pay real property tax and business taxes.','biz'],['Civil Registry','Birth, marriage and death certificates.','id'],['City Health Office','Clinics, vaccination and health programs.','heart'],['Social Welfare','Assistance for families, seniors and PWDs.','home'],['Disaster Response','CDRRMO alerts, evacuation and hotlines.','shield'],['Engineering','Building permits and city infrastructure.','hard'],['Assessor','Property records and tax declarations.','doc'],['Barangay Affairs','Find and contact your barangay.','map']];
-const tunStage=$('#tunStage');tunStage.innerHTML=TS.map(t=>`<div class="svc"><a href="#tunnel" aria-label="${t[0]} (prototype link)"><span class="ic">${svg(t[2])}</span><b>${t[0]}</b><small>${t[1]}</small><svg class="ar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>`).join('');
+const OFS=[['rpt','btax'],['ccrd'],['health-cert','medrec'],['swa','kabahagi','rtc','alagang'],['ireport'],['bldg','reqsvc','zoning'],['rposs'],['report']];
+const OFNOTE=[,,,,'For emergencies, call 911 first.',,,'Barangay clearances and certificates are issued at your barangay hall. For city concerns in your barangay, send a report here.'];
+const tunStage=$('#tunStage');tunStage.innerHTML=TS.map((t,i)=>`<div class="svc"><a href="${PORTAL}#/services" data-of="${i}" aria-haspopup="dialog" aria-label="${t[0]}: see services and requirements"><span class="ic">${svg(t[2])}</span><b>${t[0]}</b><small>${t[1]}</small><svg class="ar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>`).join('');
 const svcs=$$('.svc',tunStage),tunH=$('#tunH'),tunPin=$('.tun-pin');
+tunStage.addEventListener('click',e=>{const a=e.target.closest('a[data-of]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();openOffice(+a.dataset.of,a)});
 
 /* ---- gallery scatter ---- */
 const gis=$$('#galGrid .gi'),galCta=$('#galCta');
@@ -1316,7 +1383,7 @@ let tourRaf=0;
 function stopTour(){if(tourRaf){cancelAnimationFrame(tourRaf);tourRaf=0;$$('.tour-btn').forEach(b=>b.blur())}}
 function tour(){if(RM){$('#services').scrollIntoView();return}stopTour();const t0=performance.now(),from=scrollY,to=document.documentElement.scrollHeight-vh,D=30000;
   const step=t=>{const k=clamp((t-t0)/D);const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;scrollTo(0,from+(to-from)*e);if(k<1)tourRaf=requestAnimationFrame(step);else tourRaf=0};tourRaf=requestAnimationFrame(step)}
-$('#tourBtn').addEventListener('click',tour);$('#tourBtn2').addEventListener('click',tour);
+$('#tourBtn')&&$('#tourBtn').addEventListener('click',tour);$('#tourBtn2')&&$('#tourBtn2').addEventListener('click',tour);
 ['wheel','touchstart','keydown','pointerdown'].forEach(ev=>addEventListener(ev,e=>{if(tourRaf&&!(e.target.closest&&e.target.closest('.tour-btn')))stopTour()},{passive:true}));
 
 /* ---- menu search ---- */
